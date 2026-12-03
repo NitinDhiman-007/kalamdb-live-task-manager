@@ -122,3 +122,21 @@ This is a local learning and integration demo, not a production-ready applicatio
 ## Author
 
 Nitin Dhiman
+
+## Database Schema Setup
+
+Before running the application, create the namespace and user table:
+
+```sql
+CREATE NAMESPACE IF NOT EXISTS app;
+
+CREATE TABLE IF NOT EXISTS app.tasks (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    completed BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT NOW()
+) WITH (TYPE='USER');
+``` 
+
+The application expects the `app.tasks` table to exist before starting the Task Manager.
+
